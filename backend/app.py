@@ -132,7 +132,7 @@ async def run_switch_uis_936(task_id: str, params: dict):
             await page.fill(login_selector, login)
 
             #pass_selector = "input[type='password']"
-            pass_selector = "input name='password'"
+            pass_selector = "input[name='password']"
             await page.wait_for_selector(pass_selector, timeout=5_000)
             await page.fill(pass_selector, password)
 
