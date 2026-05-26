@@ -125,19 +125,20 @@ async def run_switch_uis_936(task_id: str, params: dict):
             # Ждём поля логина (селекторы могут отличаться — адаптировать под реальную форму)
             push_log(task_id, "Ищу форму авторизации…")
             #login_selector = "input[type='email'], input[name='login'], input[name='email'], input[placeholder*='mail'], input[placeholder*='огин']"
-            login_selector = "input type='text' name='login' class='b-auth__emailinput b-auth__emailinput--js_init ok' placeholder='E-mail / логин' data-b-auth__emailinput-bemid='4'"
+            login_selector = "input[name='login']"
             await page.wait_for_selector(login_selector, timeout=15_000)
 
             push_log(task_id, f"Ввожу логин: {login}")
             await page.fill(login_selector, login)
 
             #pass_selector = "input[type='password']"
-            pass_selector = "input type='password' name='password' id='password-input' class='b-auth__passwordinput b-auth__passwordinput--js_init ok' placeholder='Пароль' data-b-auth__passwordinput-bemid='5'"
+            pass_selector = "input name='password'"
             await page.wait_for_selector(pass_selector, timeout=5_000)
             await page.fill(pass_selector, password)
 
             push_log(task_id, "Нажимаю «Войти»…")
-            submit_selector = "button[type='submit'], button:has-text('Войти'), button:has-text('Вход')"
+            #submit_selector = "button[type='submit'], button:has-text('Войти'), button:has-text('Вход')"
+            submit_selector = "button[type='submit']"       # кнопка «Войти»
             await page.click(submit_selector)
             await page.wait_for_load_state("networkidle", timeout=30_000)
 
